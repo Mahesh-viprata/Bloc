@@ -1,0 +1,34 @@
+import 'package:equatable/equatable.dart';
+import '../../domain/entities/post_entity.dart';
+
+abstract class PostState extends Equatable {
+  const PostState();
+  @override
+  List<Object> get props => [];
+}
+
+class PostInitial extends PostState {}
+
+class PostLoading extends PostState {}
+
+class PostLoaded extends PostState {
+  final List<PostEntity> posts;
+  const PostLoaded(this.posts);
+  @override
+  List<Object> get props => [posts];
+}
+
+class PostError extends PostState {
+  final String message;
+  const PostError(this.message);
+  @override
+  List<Object> get props => [message];
+}
+
+// State for one-time actions (like showing a snackbar after delete)
+class PostOperationSuccess extends PostState {
+  final String message;
+  const PostOperationSuccess(this.message);
+  @override
+  List<Object> get props => [message];
+}
